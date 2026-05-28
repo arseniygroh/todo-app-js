@@ -1,0 +1,217 @@
+:root {
+  --bg-color: #111827;
+  --card-color: #ffffff;
+  --primary-color: #6366f1;
+  --primary-hover: #4f46e5;
+  --danger-color: #ef4444;
+  --text-color: #1f2937;
+  --light-text: #6b7280;
+  --border-color: #e5e7eb;
+  --input-bg: #f9fafb;
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  --radius: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: linear-gradient(135deg, #111827, #1f2937);
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  color: var(--text-color);
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+h1 {
+  color: white;
+  margin-bottom: 30px;
+  font-size: 2.5rem;
+  letter-spacing: 1px;
+}
+
+.todo-app {
+  background-color: var(--card-color);
+  width: 100%;
+  max-width: 450px;
+  min-height: 500px;
+  border-radius: var(--radius);
+  padding: 25px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+}
+
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.large-btn {
+  width: 100%;
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.large-btn:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.close-task-form-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.close-icon {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.2s ease;
+}
+
+.close-task-form-btn:hover .close-icon {
+  transform: scale(1.1);
+}
+
+.task-form {
+  position: absolute;
+  inset: 0;
+  background-color: white;
+  border-radius: var(--radius);
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow);
+  z-index: 10;
+}
+
+.task-form-header {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.task-form-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.task-form-label {
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 5px;
+}
+
+#title-input,
+#date-input,
+#description-input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background-color: var(--input-bg);
+  font-size: 1rem;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+#title-input:focus,
+#date-input:focus,
+#description-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+}
+
+#description-input {
+  resize: none;
+  min-height: 100px;
+}
+
+.task-form-footer {
+  margin-top: 20px;
+}
+
+#confirm-close-dialog {
+  border: none;
+  border-radius: 14px;
+  padding: 25px;
+  box-shadow: var(--shadow);
+}
+
+.discard-message-text {
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.confirm-close-dialog-btn-container {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.confirm-close-dialog-btn-container .btn {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.confirm-close-dialog-btn-container .btn:hover {
+  background-color: var(--primary-hover);
+}
+
+#tasks-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.task {
+  background-color: #f9fafb;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 15px;
+  transition: 0.2s ease;
+}
+
+.task:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 500px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  .todo-app {
+    padding: 20px;
+  }
+}
+
